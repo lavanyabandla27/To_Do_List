@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow - A premium, beautiful, and intuitive To-Do list web application designed to boost your productivity. Keep track of tasks, view progress, and customize your experience.">
+  <title>TaskFlow | Elevate Your Productivity</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-decorations">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <main class="app-wrapper">
+    <div class="app-container">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="header-left">
+          <h1 id="greeting">Hello there!</h1>
+          <p id="current-date">Loading date...</p>
+        </div>
+        <button id="theme-toggle" aria-label="Toggle dark/light mode" class="icon-btn">
+          <!-- Moon Icon (Visible in Light Mode) -->
+          <svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <!-- Sun Icon (Visible in Dark Mode) -->
+          <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Productivity Progress Bar -->
+      <section class="progress-section" aria-label="Task completion progress">
+        <div class="progress-info">
+          <span class="progress-title">Productivity Progress</span>
+          <span id="progress-text">0% Completed</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+      </section>
+
+      <!-- Task Input Form -->
+      <section class="input-section">
+        <form id="task-form" autocomplete="off">
+          <div class="input-group">
+            <input type="text" id="task-input" placeholder="Add a new task..." required maxlength="80">
+            <button type="submit" id="add-task-btn" aria-label="Add task">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Filters & Control Bar -->
+      <section class="controls-section">
+        <div class="filters-container">
+          <div class="filter-indicator-bg">
+            <div id="filter-indicator" class="filter-indicator"></div>
+          </div>
+          <button id="filter-all" class="filter-btn active" data-filter="all">All</button>
+          <button id="filter-pending" class="filter-btn" data-filter="pending">Pending</button>
+          <button id="filter-completed" class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+      </section>
+
+      <!-- Task List Container -->
+      <section class="list-section">
+        <ul id="task-list" class="task-list">
+          <!-- Dynamic tasks will be inserted here -->
+        </ul>
+        
+        <!-- Empty State Illustration -->
+        <div id="empty-state" class="empty-state hidden">
+          <svg class="empty-illustration" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          <p class="empty-title">All caught up!</p>
+          <p class="empty-subtitle">Add a task above to get your day started.</p>
+        </div>
+      </section>
+
+      <!-- Footer Stats -->
+      <footer class="app-footer">
+        <span id="items-left">0 items left</span>
+        <button id="clear-completed" class="clear-btn text-btn">Clear Completed</button>
+      </footer>
+    </div>
+  </main>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
